@@ -150,9 +150,11 @@ function move(p){S.forEach((s,k)=>{const d=Math.max(-1,Math.min(1,p-k))*-1;if(s.
  s.querySelectorAll('.info p,.info small').forEach((e,x)=>{e.style.transform=m?`translate3d(${d*(14+x*16)}vw,0,0)`:'';e.style.opacity=m?Math.max(0,1-m*1.3):''})})}
 
 /* What the page says about itself. Colour changes at the halfway point; anything that could shift the layout waits for the finger to lift. */
-function tone(k){const c=S[k].dataset.c;nav.style.setProperty('--c',c);J.style.setProperty('--c',c)}
+function tone(k){const c=S[k].dataset.c;nav.style.setProperty('--c',c);J.style.setProperty('--c',c);
+ /* Safari paints the areas behind its own bars from these */
+ document.body.style.backgroundColor=S[k].style.getPropertyValue('--b')||'#fff';tint.hidden=S[k].dataset.n!='Vistas'}
 function settle(){if(touch||shown==i)return;shown=i;const s=S[i],a=document.activeElement;P.disabled=!i;N.disabled=i==S.length-1;if(a==P&&P.disabled)N.focus();if(a==N&&N.disabled)P.focus();
- document.body.style.backgroundColor=s.style.getPropertyValue('--b')||'#fff';tint.hidden=s.dataset.n!='Vistas';[...J.children].forEach((b,k)=>k==i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+ [...J.children].forEach((b,k)=>k==i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
 function frame(){raf=0;if(flat.matches)return;const p=r.scrollLeft/r.clientWidth,k=Math.max(0,Math.min(S.length-1,Math.round(p)));if(!calm.matches)move(p);if(k!=i){i=k;tone(k)}
  clearTimeout(idle);if(!touch&&matchMedia('(hover:hover)').matches)settle();else idle=setTimeout(settle,140)}
 const tick=()=>{raf=raf||requestAnimationFrame(frame)};
