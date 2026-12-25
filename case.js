@@ -1,0 +1,3 @@
+const au=document.getElementById('au'),pl=document.getElementById('play');
+if(au){pl.onclick=()=>au.paused?au.play():au.pause();au.onplay=()=>pl.textContent='Pause';au.onpause=()=>pl.textContent=au.ended?'Hear it again':'Keep listening'}
+const v=document.querySelector('video');if(v&&matchMedia('(prefers-reduced-motion:no-preference)').matches){let auto=0,byUser=0;v.addEventListener('pause',()=>{if(!auto&&!v.ended)byUser=1;auto=0});v.addEventListener('play',()=>byUser=0);new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!byUser)v.play().catch(()=>{})}else if(!v.paused){auto=1;v.pause()}},{threshold:.4}).observe(v)}
